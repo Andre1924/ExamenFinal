@@ -21,6 +21,9 @@ targets:
         product: FirebaseFirestore
       - package: GoogleSignIn
         product: GoogleSignIn
+    scheme:
+      testTargets:
+        - TaskControlUITests
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.examen.taskcontrol
@@ -32,3 +35,16 @@ targets:
         UILaunchScreen: {}
         CFBundleURLTypes:
           - CFBundleURLSchemes: ["PEGA_AQUI_TU_REVERSED_CLIENT_ID"]
+  TaskControlUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: TaskControl
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: "YES"
+        PRODUCT_BUNDLE_IDENTIFIER: com.examen.taskcontrol.uitests
+        TEST_TARGET_NAME: TaskControl
+        SWIFT_VERSION: "5.0"
+
