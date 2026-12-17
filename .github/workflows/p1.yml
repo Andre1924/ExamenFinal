@@ -1,0 +1,35 @@
+name: Capturas P1
+on:
+  workflow_dispatch:
+jobs:
+  capturas:
+    runs-on: macos-26
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: P1_TaskControl
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configurar Firebase
+        env:
+          PLIST: ${{ secrets.GOOGLE_PLIST }}
+        run: |
+          printf '%s' "$PLIST" > Sources/GoogleService-Info.plist
+          ID=$(/usr/libexec/PlistBuddy -c "Print :REVERSED_CLIENT_ID" Sources/GoogleService-Info.plist)
+          sed -i '' "s|PEGA_AQUI_TU_REVERSED_CLIENT_ID|$ID|" project.yml
+      - name: Generar proyecto
+        run: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Ejecutar y capturar
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/capturas"
+          UDID=$(xcrun simctl list devices available | grep "iPhone" | head -n 1 | grep -oE '[0-9A-F-]{36}')
+          TEST_RUNNER_CAPTURE_DIR="$GITHUB_WORKSPACE/capturas" xcodebuild test \
+            -project TaskControl.xcodeproj -scheme TaskControl \
+            -destination "id=$UDID"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capturas-p1
+          path: capturas
