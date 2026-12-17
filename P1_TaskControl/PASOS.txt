@@ -1,0 +1,8 @@
+1. En Firebase crea un proyecto y agrega una app iOS con el ID com.examen.taskcontrol
+2. Activa Authentication (Correo/contraseña y Google) y crea la base Firestore.
+3. Pega el contenido de firestore.rules en la pestaña Reglas de Firestore y publica.
+4. Descarga GoogleService-Info.plist (después de activar Google) y ponlo en la carpeta Sources.
+5. Copia el valor REVERSED_CLIENT_ID de ese archivo y pégalo en project.yml.
+6. En la Mac: brew install xcodegen
+7. Dentro de P1_TaskControl: xcodegen generate
+8. Abre TaskControl.xcodeproj, elige un simulador de iPhone y presiona Cmd+R.
